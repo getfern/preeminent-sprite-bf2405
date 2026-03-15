@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fern — Personalized Cycle Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0A1A0A;
+            --card: #122E12;
+            --accent: #00E676;
+            --accent-dim: rgba(0, 230, 118, 0.12);
+            --white: #FFFFFF;
+            --text-sec: #7A8A7A;
+            --text-dim: #5A6A5A;
+            --menstrual: #FF6B6B;
+            --ovulation: #FFD93D;
+            --luteal: #B088F9;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 26, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 230, 118, 0.08);
+        }
+
+        .nav-logo {
+            height: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sec);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--bg);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.3);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 230, 118, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 32px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-sec);
+            max-width: 560px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 230, 118, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: border-color 0.2s;
+        }
+
+        .btn-secondary:hover { border-color: var(--accent); }
+
+        /* Stats bar */
+        .stats-bar {
+            padding: 60px 60px;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .stat { text-align: center; }
+
+        .stat-num {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-num.red { color: var(--menstrual); }
+        .stat-num.gold { color: var(--ovulation); }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-sec);
+            margin-top: 8px;
+        }
+
+        /* Section styling */
+        section {
+            padding: 120px 60px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .section-title span { color: var(--accent); }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-sec);
+            line-height: 1.7;
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+
+        /* Problem section */
+        .problem {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .problem .section-title {
+            max-width: 900px;
+        }
+
+        .problem-quote {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-sec);
+            max-width: 700px;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+
+        .problem-quote span { color: var(--menstrual); }
+
+        /* Screenshots */
+        .screenshots {
+            text-align: center;
+        }
+
+        .screens-banner {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .screens-banner img {
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 16px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 36px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(0, 230, 118, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-sec);
+            line-height: 1.6;
+        }
+
+        /* Science */
+        .science {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .science-text { flex: 1; }
+
+        .science-cards {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .science-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .science-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .science-card p {
+            font-size: 14px;
+            color: var(--text-sec);
+            line-height: 1.5;
+        }
+
+        .science-card .tag {
+            display: inline-block;
+            background: var(--accent-dim);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* Privacy */
+        .privacy-section {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .privacy-cards {
+            display: flex;
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .privacy-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 32px;
+            flex: 1;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .privacy-card .icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .privacy-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .privacy-card p {
+            font-size: 13px;
+            color: var(--text-sec);
+            line-height: 1.5;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 120px 60px;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 230, 118, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-section h2 span { color: var(--accent); }
+
+        .cta-section p {
+            font-size: 18px;
+            color: var(--text-sec);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 60px;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover { color: var(--accent); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            section { padding: 80px 24px; }
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 16px; }
+            .stats-bar { flex-direction: column; gap: 32px; padding: 40px 24px; }
+            .stat-num { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            .features-grid { grid-template-columns: 1fr; }
+            .science { flex-direction: column; }
+            .privacy-cards { flex-direction: column; }
+            .screens-banner img { border-radius: 8px; }
+            .cta-section h2 { font-size: 32px; }
+            footer { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <img src="images/logo.png" alt="Fern" class="nav-logo">
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#science">Science</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+        </ul>
+        <a href="#cta" class="nav-cta">Coming Soon</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">Peer-Reviewed Research</div>
+        <h1>Cycle wellness,<br><span>personalized.</span></h1>
+        <p>Fern turns your daily check-in into personalized wellness guidance — matched to your cycle phase, your symptoms, and your body.</p>
+        <div class="hero-buttons">
+            <a href="#cta" class="btn-primary">Get Early Access</a>
+            <a href="#features" class="btn-secondary">See How It Works</a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat">
+            <div class="stat-num">300M+</div>
+            <div class="stat-label">Active period app users</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num red">80%</div>
+            <div class="stat-label">Experience symptoms every cycle</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num gold">$50B+</div>
+            <div class="stat-label">FemTech market</div>
+        </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="problem">
+        <div class="section-label">The Gap</div>
+        <div class="section-title">Every app tells you <span>when.</span></div>
+        <p class="problem-quote">Fern tells you <span>what to do.</span></p>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="screenshots" id="features">
+        <div class="section-label">The Product</div>
+        <div class="section-title" style="max-width: 700px; margin: 0 auto;">Track. Understand. <span>Relieve.</span></div>
+        <div class="screens-banner">
+            <img src="images/app-screens.png" alt="Fern App Screenshots">
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section>
+        <div class="section-label">Features</div>
+        <div class="section-title">Everything your cycle app <span>should</span> do.</div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌙</div>
+                <h3>4-Phase Intelligence</h3>
+                <p>Real-time cycle phase detection — menstrual, follicular, ovulation, luteal — calculated from your logged data.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Wellness Scoring</h3>
+                <p>Daily check-in produces Nurture, Flow, and Nourish scores — your personal wellness snapshot.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧘</div>
+                <h3>Relief Hub</h3>
+                <p>14 curated remedies across yoga, nutrition, lifestyle, and mindfulness — matched to your cycle phase.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💜</div>
+                <h3>Condition-Aware</h3>
+                <p>PCOS, endometriosis, PMDD, thyroid — captured at onboarding, woven into every recommendation.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>30-Second Check-In</h3>
+                <p>Five sliders — mood, stress, sleep, energy, symptoms. Quick enough to become a daily habit.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Daily Actions</h3>
+                <p>Specific, actionable recommendations for nourish, flow, nurture, avoid, and prepare — every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Science -->
+    <section id="science">
+        <div class="science">
+            <div class="science-text">
+                <div class="section-label">The Science</div>
+                <div class="section-title">Built on <span>peer-reviewed</span> research.</div>
+                <p class="section-desc">Fern's wellness engine is powered by a formal optimization model from operations research — accepted for publication in one of the field's top journals.</p>
+            </div>
+            <div class="science-cards">
+                <div class="science-card">
+                    <div class="tag">RESEARCH</div>
+                    <h4>Peer-Reviewed Optimization Model</h4>
+                    <p>A formal optimization framework for women's health — the math behind the app.</p>
+                </div>
+                <div class="science-card">
+                    <div class="tag">FORTHCOMING</div>
+                    <h4>"Synced & Optimized"</h4>
+                    <p>A data-driven guide to cycle-based wellness. Turning academic research into everyday impact.</p>
+                </div>
+                <div class="science-card">
+                    <div class="tag">UC BERKELEY</div>
+                    <h4>Operations Research Foundation</h4>
+                    <p>Built by Apurva Arni with a background in optimization science and applied mathematics.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy-section" id="privacy">
+        <div class="section-label">Privacy</div>
+        <div class="section-title">Your body. <span>Your data.</span></div>
+        <div class="privacy-cards">
+            <div class="privacy-card">
+                <div class="icon">📱</div>
+                <h4>100% On-Device</h4>
+                <p>All data lives on your phone. Always.</p>
+            </div>
+            <div class="privacy-card">
+                <div class="icon">🔒</div>
+                <h4>No Accounts</h4>
+                <p>Open the app and start. No sign-up required.</p>
+            </div>
+            <div class="privacy-card">
+                <div class="icon">☁️</div>
+                <h4>No Cloud</h4>
+                <p>Your data is never uploaded anywhere.</p>
+            </div>
+            <div class="privacy-card">
+                <div class="icon">🛡️</div>
+                <h4>No Tracking</h4>
+                <p>No analytics. No ads. No third parties.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="cta">
+        <h2>Relief is <span>personal.</span></h2>
+        <p>Fern is launching on the App Store Q2 2026. Be the first to know.</p>
+        <a href="mailto:apurva.arni777@gmail.com" class="btn-primary">Get Early Access</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Fern. Built by Apurva Arni.</p>
+        <ul class="footer-links">
+            <li><a href="mailto:apurva.arni777@gmail.com">Contact</a></li>
+            <li><a href="https://instagram.com/fern_wellnessapp">Instagram</a></li>
+        </ul>
+    </footer>
+
+</body>
+</html>
